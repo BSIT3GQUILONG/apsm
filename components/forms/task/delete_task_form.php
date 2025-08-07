@@ -1,0 +1,20 @@
+<div class="space-y-2">
+    <input type="hidden" name="task_id" value="<?= $row['task_id'] ?? '' ?>">
+    <input type="hidden" name="subject_id" value="<?= htmlspecialchars($_GET['id'] ?? '') ?>">
+    
+    <div class="space-y-1">
+        <h3 class="text-lg font-semibold">Confirm Task Deletion</h3>
+        <p class="text-sm text-red-500">Warning: This action cannot be undone!</p>
+    </div>
+    
+    <div class="space-y-1">
+        <label class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+            Task Date
+        </label>
+        <input type="date" required id="task_date" name="task_date"
+            class="flex w-full h-10 px-3 py-2 text-sm bg-white border rounded-md peer border-neutral-300 ring-offset-background placeholder:text-neutral-400 focus:ring focus:ring-blue-500 focus:outline-none">
+        <p class="text-xs text-gray-400">Select <span class="font-bold text-gray-800">
+            <?= htmlspecialchars(date('m/d/Y', strtotime($row['task_date']))) ?>
+        </span> to confirm deletion</p>
+    </div>
+</div>
